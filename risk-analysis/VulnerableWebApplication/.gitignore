@@ -1,8 +1,0 @@
-/target/
-/.settings/
-/home/
-/.classpath
-/.project
-/.tern-project
-/sonar-project.properties
-/**/*.ucls
