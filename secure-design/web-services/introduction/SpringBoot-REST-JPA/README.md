@@ -4,13 +4,12 @@
 
 Make sure the MariaDB database is running: 
 ```Bash
-$ sudo systemctl start mariadb.service 
+$ sudo systemctl start mariadb 
 ```
 
 If we start the MySQL client, wie can monitor the database content:
 ```
-$ mysql -ustudent -pstudent
-MariaDB [(none)]> use testdb;
+$ mysql -ustudent -pstudent testdb
 
 # Review generated table
 MariaDB [testdb]> show tables;

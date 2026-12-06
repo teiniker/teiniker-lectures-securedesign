@@ -1,7 +1,7 @@
-# File I/O 
+# File Handling
 
-File input and output refers to the process of reading, writing, or otherwise managing files during operation
-of a web application.
+File input and output refers to the process of reading, writing, or otherwise 
+managing files during operation of a web application.
 
 All file I/O requires special security handling precautions for save use.
 
@@ -10,12 +10,12 @@ All file I/O requires special security handling precautions for save use.
 The goal of a path traversal attack is to gain access to resources that should not
 be accessible.
 
-The classic definition involves **reading** resources that are outside of the web application
-folder, but it can actually be equally dangerous to read or **write** files inside and outside the 
-web application folder.
+The classic definition involves **reading** resources that are outside of the 
+web application folder, but it can actually be equally dangerous to read or 
+**write** files inside and outside the web application folder.
 
-The key indicator of a file path injection vulnerability is an application that accepts `../` as 
-part of a URL or filename parameter.
+The key indicator of a file path injection vulnerability is an application 
+that accepts `../` as part of a URL or filename parameter.
 
 If a web application is running as the root user, there is almost no limit to what data could
 be exfiltrated from a server.
@@ -170,4 +170,4 @@ consume all storage on our server, resulting in a denial of service.
 * Dafydd Stuttard, Marcus Pinto. **The Web Application Hacker’s Handbook**. Wiley, 2nd Edition, 2011.
     * Chapter 10: Attacking Back-End Components    
 
-*Egon Teiniker, 2017-2024, GPL v3.0*
+*Egon Teiniker, 2017-2026, GPL v3.0*
