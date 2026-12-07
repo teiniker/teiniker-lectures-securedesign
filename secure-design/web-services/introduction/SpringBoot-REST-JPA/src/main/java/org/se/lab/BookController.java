@@ -1,6 +1,7 @@
 package org.se.lab;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,9 +27,15 @@ public class BookController
     @GetMapping("/{id}")
     ResponseEntity<Book> indById(@PathVariable long id)
     {
-        Optional<Book> book = bookRepository.findById(id);
-        return book.map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
+        Optional<Book> optionalBook = bookRepository.findById(id);
+        if(optionalBook.isPresent())
+        {
+            return ResponseEntity.ok(optionalBook.get());
+        }
+        else
+        {
+            return ResponseEntity.notFound().build();
+        }
     }
 
 
@@ -36,7 +43,7 @@ public class BookController
     public ResponseEntity<Book> insert(@RequestBody Book book)
     {
         Book savedBook = bookRepository.save(book);
-        return ResponseEntity.status(201).body(savedBook);
+        return new ResponseEntity<>(savedBook, HttpStatus.CREATED);
     }
 
 
