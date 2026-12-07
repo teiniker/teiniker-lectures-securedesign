@@ -69,3 +69,5 @@ The body handler decides **how the body is read**.
 
 * [Baeldung: Exploring the New HTTP Client in Java](https://www.baeldung.com/java-9-http-client)
 * [JavDocs: Class HttpClient](https://docs.oracle.com/en/java/javase/11/docs/api/java.net.http/java/net/http/HttpClient.html)
+
+*Egon Teiniker, 2017-2026, GPL v3.0*

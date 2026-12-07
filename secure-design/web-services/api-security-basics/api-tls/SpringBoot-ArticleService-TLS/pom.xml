@@ -14,6 +14,10 @@
 	<version>0.0.1-SNAPSHOT</version>
 	<name>SpringBoot-ArticleService</name>
 
+	<properties>
+		<java.version>25</java.version>
+	</properties>
+
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

@@ -70,4 +70,4 @@ Date: Sun, 09 Feb 2025 20:20:02 GMT
 
 [YouTube: Secure REST Controllers](https://youtu.be/OYr9HUPmhSw)
 
-*Egon Teiniker, 2017-2025, GPL v3.0*
+*Egon Teiniker, 2017-2026, GPL v3.0*

@@ -17,12 +17,14 @@ to users with specific roles or permissions.
 ## Access the REST Service
 
 Let's run the example:
-```
+
+```bash
 $ mvn spring-boot:run
 ```
 
 We can access the public `infos` resource **without authentication**.
-```
+
+```bash
 $ curl -ki https://localhost:8443/infos
 
 HTTP/1.1 200 
@@ -34,13 +36,15 @@ Public API Information (Version 1.0)
 ```
 
 If we try the same with the `articles` resource, we get an **401 Unauthorized** error.
-```
+
+```bash 
 $ curl -ki https://localhost:8443/articles
 ```
 
 If an authenticated user tries to call a function that is **not released for his role**
 (`homer` is not in `ROLE_ADMIN`), he will get a **403 Forbidden** response.
-```
+
+```bash
 $ curl -ki -u homer:homer https://localhost:8443/articles
 
 HTTP/1.1 403 
@@ -51,10 +55,22 @@ Date: Mon, 12 Feb 2024 15:29:27 GMT
 {"timestamp":"2024-02-12T15:29:27.658+00:00","status":403,"error":"Forbidden","path":"/articles"}
 ```
 
+When `homer` is calls for a single item, that results in a **200 OK** response:
+
+```bash
+$ curl -ki -u homer:homer https://localhost:8443/articles/2
+
+HTTP/1.1 200 
+Date: Mon, 07 Dec 2026 19:49:05 GMT
+
+{"id":2,"description":"Effective Java","price":3336}
+```
+
+
 A call of an authenticated user with the **correct role** (`burns` is in `ROLE_ADMIN`) results 
 in a **200 OK** response.
 
-```
+```bash
 $ curl -i -k -u burns:burns https://localhost:8443/articles
 HTTP/1.1 200 
 Content-Type: application/json

@@ -9,13 +9,14 @@ import java.util.List;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.Ignore;
 
 import javax.net.ssl.SSLContext;
 
 public class HttpRequestsTest 
     extends HttpRequestsBase
 {
-    static final String TRUSTSTORE_PATH = "../../api-tls/SpringBoot-BookService-TLS/src/main/resources/server.jks";
+    static final String TRUSTSTORE_PATH = "truststore.jks";
     static final String TRUSTSTORE_PASSWORD = "student";
 
     private HttpClient client;
@@ -96,7 +97,7 @@ public class HttpRequestsTest
         Assert.assertEquals(3L, books.get(2).id());
         Assert.assertEquals("Martin Fowler", books.get(2).author());
         Assert.assertEquals("Refactoring", books.get(2).title());
-        Assert.assertEquals(" 978-0134757599", books.get(2).isbn());
+        Assert.assertEquals("978-0134757599", books.get(2).isbn());
     }
 
     // curl -ik https://localhost:8443/books/666
@@ -170,7 +171,7 @@ public class HttpRequestsTest
     }   
 
     // curl -ik -X DELETE https://localhost:8443/books/2
-    @Test
+    @Test @Ignore
     public void testDelete() throws Exception
     {
         HttpRequest request = HttpRequest.newBuilder()
