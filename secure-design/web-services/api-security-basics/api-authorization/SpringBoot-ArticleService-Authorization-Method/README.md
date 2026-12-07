@@ -112,4 +112,4 @@ by the method or the state of the system after the method is executed.
 * [Spring @EnableMethodSecurity Annotation](https://www.baeldung.com/spring-enablemethodsecurity)
 * [Spring: Method Security](https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html)
 
-*Egon Teiniker, 2017-2025, GPL v3.0*
+*Egon Teiniker, 2017-2026, GPL v3.0*
