@@ -7,6 +7,7 @@ application.properties file.
 
 ```
 $ cd src/main/resources
+
 $ keytool -genkeypair -keystore server.jks -storepass student -keypass student -keyalg RSA -alias server -dname "cn=se,o=lab,c=org"
 ```
 
@@ -110,6 +111,117 @@ Date: Thu, 07 Oct 2021 14:24:05 GMT
 Could not find employee 3
 ```
 
+
+## Database Access
+
+The service stores its articles in an **H2 in-memory database**. The H2
+driver is added as a runtime dependency in the `pom.xml`, together with
+`spring-boot-starter-data-jpa`, which provides JPA (Hibernate) and
+Spring Data JPA.
+
+### Database Configuration
+
+The database is configured in `application.properties`:
+
+```
+# Use the in-memory H2 database
+spring.datasource.url=jdbc:h2:mem:testdb
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+# JPA/Hibernate settings: use the H2 dialect
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+```
+
+* `spring.datasource.url`: `jdbc:h2:mem:testdb` creates a database named
+    `testdb` in the memory of the service process. The data is lost when
+    the service is stopped.
+
+* `spring.datasource.username` and `spring.datasource.password`: the
+    credentials used to connect to the database (`sa` with an empty
+    password).
+
+* `spring.jpa.database-platform`: tells Hibernate to generate SQL for H2.
+
+* `spring.jpa.hibernate.ddl-auto=update`: Hibernate creates or updates the
+    database tables based on the entity classes at startup.
+
+* `spring.jpa.show-sql` and `spring.jpa.properties.hibernate.format_sql`:
+    the generated SQL statements are written to the console in a readable
+    format.
+
+
+### Entity, Repository and LoadDatabase
+
+```mermaid
+classDiagram
+    direction LR
+
+    class Article {
+        <<Entity>>
+        -id:Long
+        -description:String
+        -price:long
+        +Article(description:String, price:long)$
+        +getId() Long
+        +getDescription() String
+        +getPrice() long
+    }
+
+    class ArticleRepository {
+        <<interface>>
+    }
+
+    class JpaRepository~Article, Long~ {
+        <<interface>>
+        +findAll() List~Article~
+        +findById(id:Long) Optional~Article~
+        +save(article:Article) Article
+        +existsById(id:Long) boolean
+        +deleteById(id:Long) void
+    }
+
+    class LoadDatabase {
+        <<Configuration>>
+        +initDatabase(repository:ArticleRepository) CommandLineRunner
+    }
+
+    class ArticleController {
+        <<RestController>>
+        -repository:ArticleRepository
+    }
+
+    JpaRepository <|-- ArticleRepository
+    ArticleRepository ..> Article
+    LoadDatabase ..> ArticleRepository
+    ArticleController --> ArticleRepository
+```
+
+**Article** is a JPA entity (`@Entity`) which is mapped to the table
+`article` (`@Table`). Each field is mapped to a column (`@Column`):
+`ID`, `DESCRIPTION` and `PRICE`. The primary key `id` is annotated with
+`@Id` and `@GeneratedValue`, so its value is generated when a new
+article is stored. Because of `ddl-auto=update`, Hibernate creates the
+table from this class.
+
+**ArticleRepository** is an interface which extends
+`JpaRepository<Article, Long>`. It does not declare any methods itself:
+Spring Data JPA generates an implementation at runtime which provides
+the CRUD operations, e.g. `findAll()`, `findById()`, `save()`,
+`existsById()` and `deleteById()`. This implementation is injected into
+the `ArticleController` using `@Autowired`.
+
+**LoadDatabase** is a configuration class (`@Configuration`) which
+defines a `CommandLineRunner` bean. Spring Boot executes this runner
+after the application has started. It stores two articles
+("Design Patterns" and "Effective Java") using the repository, so the
+database contains test data when the service is used.
+
+
 ## References
 
 * [Building REST services with Spring](https://spring.io/guides/tutorials/rest/)
@@ -117,4 +229,4 @@ Could not find employee 3
 
 * [Apache Maven Resources Plugin](https://maven.apache.org/plugins/maven-resources-plugin/)
 
-*Egon Teiniker, 2020 - 2021, GPL v3.0*
+*Egon Teiniker, 2017-2026, GPL v3.0*
