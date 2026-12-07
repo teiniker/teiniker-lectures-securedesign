@@ -135,6 +135,9 @@ spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
+
+# Execute data.sql after Hibernate has created the tables
+spring.jpa.defer-datasource-initialization=true
 ```
 
 * `spring.datasource.url`: `jdbc:h2:mem:testdb` creates a database named
@@ -154,8 +157,12 @@ spring.jpa.properties.hibernate.format_sql=true
     the generated SQL statements are written to the console in a readable
     format.
 
+* `spring.jpa.defer-datasource-initialization=true`: by default, Spring
+    Boot executes `data.sql` **before** Hibernate has created the tables.
+    This setting changes the order.
 
-### Entity, Repository and LoadDatabase
+
+### Entity and Repository
 
 ```mermaid
 classDiagram
@@ -166,7 +173,6 @@ classDiagram
         -id:Long
         -description:String
         -price:long
-        +Article(description:String, price:long)$
         +getId() Long
         +getDescription() String
         +getPrice() long
@@ -185,11 +191,6 @@ classDiagram
         +deleteById(id:Long) void
     }
 
-    class LoadDatabase {
-        <<Configuration>>
-        +initDatabase(repository:ArticleRepository) CommandLineRunner
-    }
-
     class ArticleController {
         <<RestController>>
         -repository:ArticleRepository
@@ -197,16 +198,15 @@ classDiagram
 
     JpaRepository <|-- ArticleRepository
     ArticleRepository ..> Article
-    LoadDatabase ..> ArticleRepository
     ArticleController --> ArticleRepository
 ```
 
 **Article** is a JPA entity (`@Entity`) which is mapped to the table
 `article` (`@Table`). Each field is mapped to a column (`@Column`):
 `ID`, `DESCRIPTION` and `PRICE`. The primary key `id` is annotated with
-`@Id` and `@GeneratedValue`, so its value is generated when a new
-article is stored. Because of `ddl-auto=update`, Hibernate creates the
-table from this class.
+`@Id` and `@GeneratedValue(strategy = GenerationType.IDENTITY)`, so the
+database generates its value when a new article is stored. Because of
+`ddl-auto=update`, Hibernate creates the table from this class.
 
 **ArticleRepository** is an interface which extends
 `JpaRepository<Article, Long>`. It does not declare any methods itself:
@@ -215,11 +215,20 @@ the CRUD operations, e.g. `findAll()`, `findById()`, `save()`,
 `existsById()` and `deleteById()`. This implementation is injected into
 the `ArticleController` using `@Autowired`.
 
-**LoadDatabase** is a configuration class (`@Configuration`) which
-defines a `CommandLineRunner` bean. Spring Boot executes this runner
-after the application has started. It stores two articles
-("Design Patterns" and "Effective Java") using the repository, so the
-database contains test data when the service is used.
+### Initial Data: data.sql
+
+The database is filled with test data by the `src/main/resources/data.sql`
+script, which Spring Boot executes at startup:
+
+```
+-- Articles
+INSERT INTO article (description, price) VALUES ('Design Patterns', 4295);
+INSERT INTO article (description, price) VALUES ('Effective Java', 3336);
+```
+
+The ids are not part of the `INSERT` statements: the database assigns
+them, both for these rows and for articles inserted later via the REST
+API.
 
 
 ## References
