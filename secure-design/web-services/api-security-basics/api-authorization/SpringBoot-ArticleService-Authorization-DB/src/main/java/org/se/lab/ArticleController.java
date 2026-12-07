@@ -20,7 +20,7 @@ public class ArticleController
     }
 
     @GetMapping("/{id}")
-    ResponseEntity<Article> indById(@PathVariable Long id)
+    ResponseEntity<Article> findById(@PathVariable Long id)
     {
         Optional<Article> optionalArticle = repository.findById(id);
         if(optionalArticle.isPresent())

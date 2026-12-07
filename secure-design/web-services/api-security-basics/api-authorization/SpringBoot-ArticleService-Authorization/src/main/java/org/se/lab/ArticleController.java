@@ -20,11 +20,17 @@ public class ArticleController
     }
 
     @GetMapping("/{id}")
-    ResponseEntity<Article> indById(@PathVariable Long id)
+    ResponseEntity<Article> findById(@PathVariable Long id)
     {
-        Optional<Article> book = repository.findById(id);
-        return book.map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
+        Optional<Article> optionalArticle = repository.findById(id);
+        if(optionalArticle.isPresent())
+        {
+            return ResponseEntity.ok(optionalArticle.get());
+        }
+        else
+        {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @PostMapping
