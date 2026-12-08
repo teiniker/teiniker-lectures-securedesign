@@ -1,52 +1,39 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Servlet Translator</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Translator</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-<h2>Translator </h2>
+<main class="card">
+    <p class="eyebrow">Spring Boot MVC</p>
+    <h1>Translator</h1>
+    <p class="subtitle">Translate an English word into German or French.</p>
 
-<form method="POST" action="translator" >
-    <table border="0" >
-        <colgroup>
-            <col width="100"> <col width="100">
-        </colgroup>
-        <tr>
-            <th align="left">
-                Word:
-            </th>
-            <th align="left">
-                <input type="text" name="word" maxlength="30" size="20"> <br>
-            </th>
-        </tr>
+    <form method="POST" action="translator">
+        <div class="field">
+            <label for="word">Word</label>
+            <input type="text" id="word" name="word" maxlength="30"
+                   placeholder="e.g. cat, mouse, horse" autofocus>
+        </div>
 
-        <tr>
-            <th align="left">
-                Language
-            </th>
-            <th>
-                <select name="language">
-                    <option> Deutsch
-                    <option> Francais
-                </select>
-            </th>
-        </tr>
-    </table>
+        <div class="field">
+            <label for="language">Language</label>
+            <select id="language" name="language">
+                <option value="Deutsch">Deutsch</option>
+                <option value="Francais">Francais</option>
+            </select>
+        </div>
 
-    <table >
-        <colgroup>
-            <col width="50"> <col width="50"> <col width="50">
-        </colgroup>
-        <tr>
-            <th>
-                <input type="reset"  name="action" value="Reset">
-            </th>
-            <th/>
-            <th>
-                <input type="submit" name="action" value="Translate">
-            </th>
-        </tr>
-    </table>
-</form>
+        <div class="actions">
+            <input class="btn btn-secondary" type="reset" name="action" value="Reset">
+            <input class="btn btn-primary" type="submit" name="action" value="Translate">
+        </div>
+    </form>
+
+</main>
 </body>
 </html>

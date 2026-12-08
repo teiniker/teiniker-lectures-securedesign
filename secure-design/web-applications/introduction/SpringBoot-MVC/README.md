@@ -82,6 +82,70 @@ method.
 Application data can be added to a **Model** object, to making it accessible to the view template.
 
 
+## Styling
+
+Both pages share one stylesheet with a light, minimal design: a white
+card on an off-white background, a serif heading, and dark navy as the
+only accent color.
+
+| Input page (`index.html`)        | Result page (`translation.html`)          |
+|----------------------------------|-------------------------------------------|
+| ![Input page](figures/index.png) | ![Result page](figures/translation.png)   |
+
+### Static Resources
+
+The stylesheet is a **static resource**, like `index.html`:
+
+```
+src/main/resources/
+    static/
+        index.html          => https://localhost:8443/index.html
+        css/style.css       => https://localhost:8443/css/style.css
+    templates/
+        translation.html    => rendered by Thymeleaf
+```
+
+Spring Boot serves every file below `static/` directly, without any
+controller.
+
+### Linking the Stylesheet
+
+The **plain HTML page** uses a relative link:
+
+```html
+<link rel="stylesheet" href="css/style.css">
+```
+
+The **Thymeleaf template** uses two attributes:
+
+```html
+<link rel="stylesheet" href="../static/css/style.css"
+      th:href="@{/css/style.css}">
+```
+
+* `th:href="@{/css/style.css}"` is evaluated by Thymeleaf and creates a
+    URL relative to the application's context path. The result is
+    `href="/css/style.css"`.
+
+* `href="../static/css/style.css"` is only used when the template file
+    is opened directly in a browser. This is how **natural templates**
+    work: the page also looks right without a running server.
+
+The same applies to the sample values in the template:
+
+```html
+<dl class="result">
+    <dt>Word</dt>
+    <dd class="word" th:text="${word}">cat</dd>
+    <dt>Translation</dt>
+    <dd class="translation" th:text="${translation}">Katze</dd>
+</dl>
+```
+
+Thymeleaf replaces `cat` and `Katze` with the model attributes `word`
+and `translation`.
+
+
 ## Resources
 * [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
 
