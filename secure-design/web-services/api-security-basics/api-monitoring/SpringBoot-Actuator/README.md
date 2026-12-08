@@ -300,18 +300,22 @@ $ curl http://localhost:8080/actuator/env | jq
 ### Heap Dump Endpoint 
 
 ```Bash
-$ curl http://localhost:8080/actuator/heapdump --output dump
+$ curl http://localhost:8080/actuator/heapdump --output dump.hprof
 % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
 Dload  Upload   Total   Spent    Left  Speed
 100 50.6M  100 50.6M    0     0  48.9M      0  0:00:01  0:00:01 --:--:-- 48.9M
 ```
 
-To ańalyze the downloaded heapdump, we can use the **ViaualVM** tool: 
+The response is a binary heap dump in the **HPROF format**. Use the file
+extension `.hprof`, because VisualVM uses it to detect heap dumps in the
+file dialog.
+
+To analyze the downloaded heap dump, we can use the **VisualVM** tool:
 
 ```Bash
 $ cd /opt/visualvm_2110/
 $ bin/visualvm
-    File | Load => dump
+    File | Load => dump.hprof
 ```
 
 **Spring Boot 3.5 changed the default access level of the heapdump endpoint**.
@@ -371,4 +375,4 @@ $ curl -i -X DELETE http://localhost:9090/articles/3
 
 * [38C3: Wir wissen wo dein Auto steht - Volksdaten von Volkswagen](https://media.ccc.de/v/38c3-wir-wissen-wo-dein-auto-steht-volksdaten-von-volkswagen)
 
-*Egon Teiniker, 2017-2025, GPL v3.0*
+*Egon Teiniker, 2017-2026, GPL v3.0*
