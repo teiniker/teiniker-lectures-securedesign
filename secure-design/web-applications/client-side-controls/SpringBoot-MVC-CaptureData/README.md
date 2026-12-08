@@ -54,7 +54,7 @@ id=7&username=marge&password=morebeer%21%21%21
 
 C) Use another client:
 
-```
+```bash
 $ curl -ki -X POST -d 'id=1&username=homer&password=love4duffbeer' https://localhost:8443/controller
 ```
 
@@ -63,4 +63,4 @@ $ curl -ki -X POST -d 'id=1&username=homer&password=love4duffbeer' https://local
 * Dafydd Stuttard, Marcus Pinto. **The Web Application Hacker’s Handbook**. Wiley, 2nd Edition, 2011
     * Chapter 5: Bypassing Client-Side Controls
 
-*Egon Teiniker, 2017-2024, GPL v3.0*
+*Egon Teiniker, 2017-2026, GPL v3.0*
