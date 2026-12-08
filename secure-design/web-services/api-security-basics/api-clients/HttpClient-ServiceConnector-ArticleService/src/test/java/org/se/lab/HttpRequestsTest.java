@@ -16,7 +16,7 @@ import javax.net.ssl.SSLContext;
 
 public class HttpRequestsTest 
 {
-    static final String TRUSTSTORE_PATH = "../../api-authentication/basic/SpringBoot-ArticleService-BasicAuth/src/main/resources/server.jks";
+    static final String TRUSTSTORE_PATH = "truststore.jks";
     static final String TRUSTSTORE_PASSWORD = "student";
     private ArticleServiceConnector service;
 
