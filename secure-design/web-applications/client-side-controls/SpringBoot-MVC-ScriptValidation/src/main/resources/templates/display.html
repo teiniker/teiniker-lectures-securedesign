@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Password Set</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="card">
+    <p class="eyebrow">Client-Side Controls</p>
+    <h1>Password Set</h1>
+    <p class="subtitle">The server received the following password.</p>
+
+    <!-- th:text escapes HTML special characters (protection against XSS) -->
+    <dl class="result">
+        <dt>New password</dt>
+        <dd th:text="${password}">love4duffbeer</dd>
+    </dl>
+
+    <div class="actions">
+        <a class="btn btn-primary" href="index.html" th:href="@{/index.html}">Back</a>
+    </div>
+</main>
+</body>
+</html>

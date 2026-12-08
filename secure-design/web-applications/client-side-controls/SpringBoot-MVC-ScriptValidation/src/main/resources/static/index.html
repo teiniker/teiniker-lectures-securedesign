@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Password</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/validate.js" defer></script>
+</head>
+<body>
+<main class="card">
+    <p class="eyebrow">Client-Side Controls</p>
+    <h1>Set Password</h1>
+    <p class="subtitle">A JavaScript checks that both passwords are equal.</p>
+
+    <form id="password-form" action="password" method="POST">
+        <div class="field">
+            <label for="password">New password</label>
+            <input type="password" id="password" name="password" minlength="10" required>
+            <small class="hint">At least 10 characters.</small>
+        </div>
+        <div class="field">
+            <!-- No name attribute: this field is not sent to the server -->
+            <label for="confirm">Confirm password</label>
+            <input type="password" id="confirm" required>
+            <small class="hint" id="confirm-hint">Enter the same password again.</small>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" type="submit">Set Password</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>
