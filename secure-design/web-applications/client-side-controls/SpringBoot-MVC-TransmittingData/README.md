@@ -6,7 +6,8 @@ Hidden fields are included in the request like normal input data.
 ## Build and Run
 
 We build and run the application like any Spring-Boot application:
-```
+
+```bash
 $ mvn spring-boot:run 
 ```
 
@@ -51,7 +52,7 @@ data=28a76cd5ef9031c0&id=7&username=homer&password=moreduffbeer%21%21
 
 C) Use another client:
 
-```
+```bash
 $ curl -ki -X POST -d 'data=0000000000000000&id=7&username=homer&password=moreduffbeer%21%21' https://localhost:8443/controller
 ```
 
@@ -60,4 +61,4 @@ $ curl -ki -X POST -d 'data=0000000000000000&id=7&username=homer&password=moredu
 * Dafydd Stuttard, Marcus Pinto. **The Web Application Hacker’s Handbook**. Wiley, 2nd Edition, 2011
     * Chapter 5: Bypassing Client-Side Controls
 
-*Egon Teiniker, 2017-2024, GPL v3.0*
+*Egon Teiniker, 2017-2026, GPL v3.0*
