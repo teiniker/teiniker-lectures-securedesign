@@ -1,14 +1,18 @@
 # Example: Mutual Transport Layer Security 
 
-In this example, we secure the communications among microservices with mutual Transport Layer Security (mTLS).
+In this example, we secure the communications among microservices with mutual 
+Transport Layer Security (mTLS).
 mTLS is the most popular option for securing communications between microservices.
 
 We start from a regular service implementation.
-```
+
+```bash
 $ mvn spring-boot:run
 ```
-```
+
+```bash
 $ curl -i http://localhost:8080/articles
+
 HTTP/1.1 200 
 Content-Type: application/json
 Transfer-Encoding: chunked
@@ -53,17 +57,20 @@ $ curl -i -k https://localhost:8443/articles
 
 To enable mTLS authentication, add the following property in the
 `application.properties` file:
+
 ```
 server.ssl.client-auth:need
 ```
 
 We start the server and try to access the service as before:
-```
+
+```bash
 $ mvn spring-boot:run
 ```
 
 ```
 $ curl -i -k https://localhost:8443/articles
+
 curl: (56) OpenSSL SSL_read: error:14094412:SSL routines:ssl3_read_bytes:sslv3 alert bad certificate, errno 0
 ```
 The server no longer accepts a request without a client certificate.
@@ -73,23 +80,27 @@ the curl client and configure the service to trust the public key.
 
 To **generate a private key and a public key** for the curl client, we use the
 following **OpenSSL** command:
-```
+
+```bash
 $ openssl genrsa -out privkey.pem 4096
 ```
 
 To **generate a self-signed certificate**, corresponding to the preceding private key `privkey.pem`, 
 use the following OpenSSL command:
-```
+
+```bash
 $ openssl req -key privkey.pem -new -x509 -sha256 -nodes -out client.crt -subj "/C=de/ST=bremen/L=bremen/O=mks/OU=hsb/CN=teiniker"
 ```
 
 Now we **import the public certificate** client.crt into the server's keystore.
-```
+
+```bash
 $ keytool -import -file client.crt -alias client -keystore src/main/resources/server.jks -storepass student
 ```
 
 With the following `keytool` command, we **list the content of the keystore** file:
-```
+
+```bash
 $ keytool -list -keystore src/main/resources/server.jks -storepass student
 Keystore type: PKCS12
 Keystore provider: SUN
@@ -130,7 +141,8 @@ public class SpringBootArticleServiceApplication
 ```
 
 We start the server again:
-```
+
+```bash
 $ mvn spring-boot:run
 ```
 
@@ -138,8 +150,9 @@ $ mvn spring-boot:run
 
 In order to access the service which needs a client certificate, we use the following `curl` command
 which provides the `--key` and `--cert` options to the request:
-```
-$ curl -k --key privkey.pem --cert client.crt -X GET https://localhost:8443/articles/2
+
+```bash
+$ curl -k --key client/privkey.pem --cert client/client.crt -X GET https://localhost:8443/articles/2
 {"id":2,"description":"Effective Java","price":3336}
 ```
 

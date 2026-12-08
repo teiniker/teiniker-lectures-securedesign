@@ -20,6 +20,7 @@ A) Transport Layer Security (TLS)
 B) Mutual TLS 
     Extend the service to support mTLS.
     Create all required keys and certificates with OpenSSL.
+    Import the client certificate into the server's keystore.
 
     To test mTLS, use curl as the client:
     $ curl -k --key privkey.pem --cert client.crt https://localhost:8443/books
