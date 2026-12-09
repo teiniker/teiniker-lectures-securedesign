@@ -1,14 +1,26 @@
-<!DOCTYPE HTML>
-<html xmlns:th="http://www.thymeleaf.org">
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Diaplay User</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Display User</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h3>
-        <div th:utext="'Welcome, ' + ${username}"></div>
-    </h3>
-    <p/>
-    <a href="index.html"> back</a>
+<main class="card">
+    <p class="eyebrow">Cross-Site Scripting</p>
+    <h1>User Data</h1>
+    <p class="subtitle">The server received the following data.</p>
+
+    <!-- VULNERABLE: th:utext does not escape HTML special characters (XSS) -->
+    <dl class="result">
+        <dt>Welcome</dt>
+        <dd th:utext="${username}">marge</dd>
+    </dl>
+
+    <div class="actions">
+        <a class="btn btn-primary" href="index.html" th:href="@{/index.html}">Back</a>
+    </div>
+</main>
 </body>
 </html>

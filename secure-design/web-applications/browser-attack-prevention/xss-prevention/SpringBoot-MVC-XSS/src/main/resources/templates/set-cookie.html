@@ -1,14 +1,25 @@
-<!DOCTYPE HTML>
-<html xmlns:th="http://www.thymeleaf.org">
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cookie Set</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h3>
-        <div th:utext="'Cookie set in the response message.'"></div>
-    </h3>
-    <p/>
-    <a href="index.html"> back</a>
+<main class="card">
+    <p class="eyebrow">Cross-Site Scripting</p>
+    <h1>Cookie Set</h1>
+    <p class="subtitle">The cookie was set in the response message.</p>
+
+    <dl class="result">
+        <dt>Cookie</dt>
+        <dd>SESSIONID</dd>
+    </dl>
+
+    <div class="actions">
+        <a class="btn btn-primary" href="index.html" th:href="@{/index.html}">Back</a>
+    </div>
+</main>
 </body>
 </html>
