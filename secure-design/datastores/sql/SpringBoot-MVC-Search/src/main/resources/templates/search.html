@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Search</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="card wide">
+    <p class="eyebrow">SQL Injection</p>
+    <h1>User Search</h1>
+    <p class="subtitle">Look up a user by name in the database.</p>
+
+    <form class="search" method="POST" action="/" th:action="@{/}">
+        <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username"
+                   placeholder="Enter username" th:value="${username}">
+        </div>
+        <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    <th:block th:if="${searched}">
+        <!-- th:text escapes HTML special characters (protection against XSS) -->
+        <table class="table" th:unless="${#lists.isEmpty(users)}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${users}">
+                <td class="id" th:text="${user.id}">1</td>
+                <td th:text="${user.username}">homer</td>
+                <td th:text="${user.email}">homer.simpson@springfield.com</td>
+            </tr>
+            </tbody>
+        </table>
+        <p class="alert" th:if="${#lists.isEmpty(users)}">User not found</p>
+    </th:block>
+</main>
+</body>
+</html>
