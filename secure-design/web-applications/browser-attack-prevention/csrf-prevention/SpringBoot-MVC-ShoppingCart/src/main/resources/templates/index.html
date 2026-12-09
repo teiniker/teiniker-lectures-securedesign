@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Web Shop</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="card">
+    <p class="eyebrow">Web Shop</p>
+    <h1>Simple Web Shop</h1>
+    <p class="subtitle">Your one-stop shop for all your needs.</p>
+
+    <ul class="links">
+        <li>
+            <a href="/controller" th:href="@{/controller}">Shopping Cart</a>
+            <small class="hint">Login required (homer).</small>
+        </li>
+    </ul>
+
+    <!-- If CSRF protection is enabled, th:action adds the _csrf token -->
+    <form action="/logout" th:action="@{/logout}" method="post">
+        <div class="actions">
+            <button class="btn btn-secondary" type="submit">Log out</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

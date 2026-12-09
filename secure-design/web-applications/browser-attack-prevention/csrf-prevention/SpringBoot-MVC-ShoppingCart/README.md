@@ -64,11 +64,12 @@ Spring Security comes with a build-in support for CSRF tokens.
         httpSecurity
                 //.csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/index.html").permitAll()
+                        .requestMatchers("/index.html", "/css/**").permitAll()
                         .requestMatchers("/**").hasRole("USER")
                         .anyRequest().authenticated()
                 )
                 .formLogin((form) ->form
+                        .loginPage("/login")
                         .defaultSuccessUrl("/index.html")
                         .permitAll()
                 )
@@ -91,9 +92,17 @@ input field which is named `_csrf`:
 <input name="_csrf" type="hidden" value="GBeTdmhiGkC3KvCQTea9zXqS1Xsh7nVil0KKwrURLrsgUysYKSChEgwBKXGaSMSlecuJ_Rmn-BlD3kFPpnfo9tEoH4pFZhot" />
 ```
 
+Note that only HTML forms rendered by Thymeleaf with `th:action` get the
+token. Therefore, `index.html` is also a Thymeleaf template (returned by
+the `HomeController`), so that its logout form contains the token too:
+
+```HTML
+<form action="/logout" th:action="@{/logout}" method="post">
+```
+
 When the HTML form is submitted back to the server, the hidden filed 
 will be added automatically by the browser.
 A Spring Security filter will check the value of this token.
 If there is no token or an invalid one, the request will be rejected.
 
-*Egon Teiniker, 2017-2025, GPL v3.0*
+*Egon Teiniker, 2017-2026, GPL v3.0*

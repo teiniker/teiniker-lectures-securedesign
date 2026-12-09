@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="card">
+    <p class="eyebrow">Web Shop</p>
+    <h1>Login</h1>
+    <p class="subtitle">Please sign in to use the shopping cart.</p>
+
+    <!-- Spring Security adds the "error" parameter after a failed login -->
+    <p class="alert" th:if="${param.error}">Invalid username or password.</p>
+    <!-- Spring Security adds the "logout" parameter after a logout -->
+    <p class="message" th:if="${param.logout}">You have been logged out.</p>
+
+    <!-- POST /login is processed by Spring Security (not by a controller) -->
+    <form action="login" th:action="@{/login}" method="POST">
+        <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username"
+                   autocomplete="username" required autofocus>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password"
+                   autocomplete="current-password" required>
+        </div>
+
+        <div class="actions">
+            <a class="btn btn-secondary" href="index.html" th:href="@{/index.html}">Cancel</a>
+            <button class="btn btn-primary" type="submit">Log in</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>
