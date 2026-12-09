@@ -1,19 +1,33 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>SpringSecurity - Access Control</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Control</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-	<h2>Index page:</h2>  
-	
-	<a href="/user/info.html">Info page, accessible for users only!</a>
-	<p/>
-	
-	<a href="/admin/configuration.html">Configuration page, accessible for the admin only!</a>
-	<p/>
-	
-	<form action="logout" method="post">
-		<input type="submit" value="Log out" /> 
-	</form>
+<main class="card">
+    <p class="eyebrow">Access Control</p>
+    <h1>Index Page</h1>
+    <p class="subtitle">This page is accessible without login.</p>
+
+    <ul class="links">
+        <li>
+            <a href="/user/info.html">Info Page</a>
+            <small class="hint">Accessible for users only (homer).</small>
+        </li>
+        <li>
+            <a href="/admin/configuration.html">Configuration Page</a>
+            <small class="hint">Accessible for the admin only (burns).</small>
+        </li>
+    </ul>
+
+    <form action="/logout" method="post">
+        <div class="actions">
+            <button class="btn btn-secondary" type="submit">Log out</button>
+        </div>
+    </form>
+</main>
 </body>
 </html>

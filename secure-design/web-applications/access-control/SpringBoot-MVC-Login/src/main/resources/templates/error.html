@@ -1,13 +1,20 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Error Page</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
 </head>
 <body>
-<h2>Access Denied!</h2>
-You are not allowed to enter this page...
-<p/>
-<a href="/index.html">back</a>
+<main class="card">
+    <p class="eyebrow">Access Control</p>
+    <h1>Access Denied</h1>
+    <p class="subtitle">You are not allowed to enter this page.</p>
 
+    <div class="actions">
+        <a class="btn btn-primary" href="index.html" th:href="@{/index.html}">Back</a>
+    </div>
+</main>
 </body>
 </html>

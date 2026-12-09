@@ -47,12 +47,13 @@ public class SecurityConfig
         httpSecurity
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/index.html").permitAll()
+                        .requestMatchers("/index.html", "/css/**").permitAll()
                         .requestMatchers("/user/**").hasRole("USER")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .formLogin((form) ->form
+                        .loginPage("/login")
                         .defaultSuccessUrl("/index.html")
                         .permitAll()
                 )
