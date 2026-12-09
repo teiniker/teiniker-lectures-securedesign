@@ -191,6 +191,133 @@ template, which is returned by the `UserController` for `GET /index.html`.
     protected by the HMAC and still need **input validation** on the
     server.
 
+
+## Alternative Solutions
+
+An HMAC can only **detect** manipulated hidden fields. Depending on the
+requirements, there are better solutions for this problem.
+
+### Keep the Data on the Server
+
+The best solution is to **not transmit the data via the client** at all.
+If the data never leaves the server, it cannot be manipulated.
+
+* **HTTP session**: When the form is rendered, the data is stored in the
+    session. When the form is submitted, the data is read from the session
+    and not from the request:
+
+    ```Java
+    @GetMapping({"/", "/index.html"})
+    public String showForm(HttpSession session)
+    {
+        session.setAttribute("data", "28a76cd5ef9031c0");
+        return "index";
+    }
+
+    @PostMapping("/controller")
+    public String addUser(@RequestParam(name="id") int id,
+                          @RequestParam(name="username") String username,
+                          @RequestParam(name="password") String password,
+                          HttpSession session, Model model)
+    {
+        String data = (String) session.getAttribute("data");
+        // ...
+    }
+    ```
+
+* **Database or cache**: The state is stored on the server and the client
+    only gets a random reference ID (like a session ID). Without the
+    server's records, this ID is worthless.
+
+* **Security-relevant values**, such as `role`, should never be part of a
+    form. They belong to the authenticated user, e.g. Spring Security's
+    `Authentication` object (see `access-control/SpringBoot-MVC-Login`).
+
+The drawback is that the server has to keep state. In a horizontally
+scaled system, we need sticky sessions or a shared session store (e.g.
+Spring Session with Redis).
+
+### Use a Standard Token Format
+
+If the data must be transmitted via the client (e.g. in a stateless
+system), we should use a well-tested standard format and library instead
+of a hand-made HMAC:
+
+* **JWS** (JSON Web Signature, signed JWT): Protects the **integrity** of
+    the data and has standard claims for the expiry time (`exp`) and the
+    audience (`aud`). Library: Nimbus JOSE+JWT.
+
+* **JWE** (JSON Web Encryption) or **AEAD** (Authenticated Encryption with
+    Associated Data, e.g. AES-GCM): Also protects the **confidentiality**,
+    so the user cannot even read the values. Library: Google Tink.
+
+### Improve the HMAC
+
+If we keep the HMAC solution, we should close its gaps (see Limitations)
+by adding the following values to the HMAC calculation:
+
+* The **session ID** or the **username**: the hidden fields are only
+    valid for this user.
+* An **expiry timestamp**: the hidden fields are only valid for a limited
+    time. The timestamp is sent as another hidden field.
+* The **purpose**, e.g. the form name or the target URL: the hidden fields
+    cannot be reused for another form.
+
+```Java
+    LinkedHashMap<String, String> fields = new LinkedHashMap<>();
+    fields.put("data", data);
+    fields.put("role", role);
+    fields.put("session", session.getId());
+    fields.put("expires", expires);    // also sent as a hidden field
+    fields.put("action", "/controller");
+```
+
+#### Key ID and Key Rotation
+
+Secret keys should be replaced from time to time (**key rotation**), and
+immediately if a key may have leaked. Without further information, the
+server only knows its current key. After a key change, every form which
+was rendered with the old key and is still open in a browser would be
+rejected.
+
+A **key ID** solves this problem. It is a short label that identifies the
+key which was used to calculate the HMAC. The server sends it in another
+hidden field together with the HMAC:
+
+```HTML
+    <input type="hidden" name="kid"  value="2026-12"/>
+    <input type="hidden" name="hmac" value="c7a9a8e52ca5aa4e...6bb2d"/>
+```
+
+The server stores a small set of keys, e.g. in `application.properties`:
+
+```properties
+hmac.keys.2026-11=...old key...
+hmac.keys.2026-12=...current key...
+hmac.current-key-id=2026-12
+```
+
+* **Calculating**: The server always uses the current key and puts its
+    ID into the form.
+* **Verifying**: The server reads the `kid` field, looks up the
+    corresponding key, and verifies the HMAC with this key.
+* **Retiring**: After a transition period (e.g. the maximum lifetime of a
+    form), the old key is removed. Forms which were rendered with this key
+    are no longer accepted.
+
+Note the following security aspects:
+
+* The key ID is **not secret**. It only tells the server which key to use.
+* The server must only accept key IDs from its **own list of keys**. An
+    unknown key ID is rejected, and the client must never be able to
+    supply the key itself.
+* The key ID should also be **part of the HMAC calculation**, so that it
+    cannot be changed unnoticed.
+
+The same concept is used in JSON Web Tokens (JWT), where the header field
+`kid` identifies the key used to sign the token.
+
+
 ## References
 
 * Dafydd Stuttard, Marcus Pinto. **The Web Application Hacker’s Handbook**. Wiley, 2nd Edition, 2011
