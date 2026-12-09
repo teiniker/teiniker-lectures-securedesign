@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Invalid Request</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="card">
+    <p class="eyebrow">Client-Side Controls</p>
+    <h1>Invalid Request</h1>
+    <p class="subtitle">The HMAC is not valid, the hidden fields have been
+        modified. The request was rejected.</p>
+
+    <div class="actions">
+        <a class="btn btn-primary" href="index.html" th:href="@{/index.html}">Back</a>
+    </div>
+</main>
+</body>
+</html>

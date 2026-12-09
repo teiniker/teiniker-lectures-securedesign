@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add User</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="card">
+    <p class="eyebrow">Client-Side Controls</p>
+    <h1>Add User</h1>
+    <p class="subtitle">The hidden fields are protected by an HMAC.</p>
+
+    <form action="controller" th:action="@{/controller}" method="POST">
+        <!-- Hidden fields, passed via the client -->
+        <input type="hidden" name="data" value="28a76cd5ef9031c0" th:value="${data}"/>
+        <input type="hidden" name="role" value="user" th:value="${role}"/>
+        <!-- HMAC over the hidden fields, calculated by the server -->
+        <input type="hidden" name="hmac" value="" th:value="${hmac}"/>
+        <div class="field">
+            <label for="id">ID</label>
+            <input type="number" id="id" name="id" min="1" step="1" required>
+            <small class="hint">A positive integer.</small>
+        </div>
+        <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" pattern="[a-z_.]{4,8}" required>
+            <small class="hint">4 to 8 characters: a-z, underscore, dot.</small>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" minlength="10" required>
+            <small class="hint">At least 10 characters.</small>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" type="submit">Add User</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>
