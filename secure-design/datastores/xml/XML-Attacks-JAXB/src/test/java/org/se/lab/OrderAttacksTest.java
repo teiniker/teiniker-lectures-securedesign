@@ -3,7 +3,6 @@ package org.se.lab;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
-import org.xml.sax.SAXException;
 
 import javax.xml.bind.*;
 import javax.xml.transform.Source;

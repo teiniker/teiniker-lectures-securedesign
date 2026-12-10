@@ -50,7 +50,7 @@ absent fields receive default values (0, null, ...).
     Assert.assertEquals(666, book.getId());	// Attack worked !!
 ```
 
-When a duplicate attribute appears, the last value wins, so the **attack succeeds**.
+When a duplicate attribute appears, the last value wins, so the **attack succeeds!!!**.
 
 
 ## JSON Validation
@@ -76,4 +76,4 @@ and throw a `JsonProcessingException`.
 * [Baeldung: Intro to the Jackson ObjectMapper](https://www.baeldung.com/jackson-object-mapper-tutorial)
 * [Jackson Project Home @github](https://github.com/FasterXML/jackson)
 
-*Egon Teiniker, 2017-2024, GPL v3.0*	
+*Egon Teiniker, 2017-2026, GPL v3.0*	
