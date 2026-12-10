@@ -10,20 +10,6 @@ We start from a regular service implementation.
 $ mvn spring-boot:run
 ```
 
-```bash
-$ curl -i http://localhost:8080/articles
-
-HTTP/1.1 200 
-Content-Type: application/json
-Transfer-Encoding: chunked
-Date: Fri, 26 Nov 2021 12:47:39 GMT
-
-[
-  {"id":1,"description":"Design Patterns","price":4295},
-  {"id":2,"description":"Effective Java","price":3336}
-]
-```
-
 ## Setup TLS
 
 In order to configure a TLS connector, we have to create a server-side certificate and configure the 

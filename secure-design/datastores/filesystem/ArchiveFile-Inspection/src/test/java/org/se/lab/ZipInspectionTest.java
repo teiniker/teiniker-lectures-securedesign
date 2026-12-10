@@ -6,9 +6,7 @@ import java.util.Enumeration;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-import org.junit.Assert;
 import org.junit.Test;
-
 
 public class ZipInspectionTest
 {

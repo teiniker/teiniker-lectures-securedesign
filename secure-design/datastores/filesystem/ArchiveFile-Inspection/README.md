@@ -26,9 +26,10 @@ A strong defensive control should not only check the reported size prior to unzi
 actual unzipped size of each file matches.
 
 ## References
-* [42.zip](https://unforgettable.dk/)
+* [Zip of Death (ZOD)](https://github.com/iamtraction/ZOD)
+* [A better zip bomb](https://www.bamsoftware.com/hacks/zipbomb/)
 
 * Jim Manico, August Detlefsen. **Iron-Clad Java: Build Secure Web Applications**. Oracle Press, 2015
      * Chapter 8: Safe File Upload and File I/O
      
-*Egon Teiniker, 2019-2021, GPL v3.0*	
+*Egon Teiniker, 2019-2026, GPL v3.0*	

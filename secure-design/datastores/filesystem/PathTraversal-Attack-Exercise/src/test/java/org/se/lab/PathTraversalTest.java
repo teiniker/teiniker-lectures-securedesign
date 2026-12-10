@@ -1,7 +1,5 @@
 package org.se.lab;
 
-import java.io.IOException;
-
 import org.junit.Test;
 
 
