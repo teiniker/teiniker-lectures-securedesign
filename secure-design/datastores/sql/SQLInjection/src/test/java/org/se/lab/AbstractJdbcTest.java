@@ -4,8 +4,6 @@ import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
 
-// TODO: add explicit transaction handling for a rollback teardown
-
 class AbstractJdbcTest 
 {
 	private final JdbcHelper JDBC_HELPER = new JdbcHelper();

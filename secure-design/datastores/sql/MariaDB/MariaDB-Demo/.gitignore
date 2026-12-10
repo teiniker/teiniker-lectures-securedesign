@@ -1,0 +1,8 @@
+target/
+.idea
+*.iws
+*.iml
+*.ipr
+
+# Contains the database credentials
+jdbc.properties

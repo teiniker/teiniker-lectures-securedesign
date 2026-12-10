@@ -1,0 +1,7 @@
+
+CREATE TABLE demo_user
+(
+    id INTEGER PRIMARY KEY,
+    name VARCHAR(64) NOT NULL,
+    role VARCHAR(16) NOT NULL
+);
