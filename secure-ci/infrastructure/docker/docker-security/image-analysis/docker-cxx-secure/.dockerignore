@@ -1,0 +1,4 @@
+# Ignore everything, and allow only the files needed for the build
+*
+!CMakeLists.txt
+!hello.cpp
