@@ -56,3 +56,5 @@ If you run SpotBugs again, you will see the additional warnings in your report f
 * [SpotBugs Download](https://spotbugs.readthedocs.io/en/stable/installing.html)
 * [Using the SpotBugs Ant task](https://spotbugs.readthedocs.io/en/latest/ant.html)
 * [Plugin: find-sec-bugs](https://find-sec-bugs.github.io/)
+
+*Egon Teiniker, 2017-2026, GPL v3.0*

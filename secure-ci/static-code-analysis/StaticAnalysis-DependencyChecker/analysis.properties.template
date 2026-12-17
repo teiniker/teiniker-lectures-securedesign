@@ -1,6 +1,7 @@
 # Project to analyze
 target.home =../StaticAnalysis-Target
 target.lib = ${target.home}/lib
+nvd.api.key=... # Fill in API key
 
 # Tool settings
 # https://owasp.org/www-project-dependency-check/
