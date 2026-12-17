@@ -11,12 +11,12 @@ We can use grep to **quickly search for problematic operations or types** (eg: g
 System.out.println(), etc.) in source directories.
 
 We can try grep in our target project:
-```
+```bash
 $ cd StaticAnalysis-Target/
 ```
 
 First we look for **print statements**. This is usually an indicator of very poor code quality.
-```
+```bash
 $ grep -i -n -r "System.out.println(" .
 ./src/main/java/org/se/lab/BadPractice.java:34:     System.out.println("Strings are equal!");
 ./src/main/java/org/se/lab/Security.java:15:        System.out.println("File exist!");
